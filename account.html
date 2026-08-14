@@ -4,19 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="account" />
-    <title>Your account — Qalam & Ahar</title>
-    <meta name="description" content="Your account with the workshop." />
+    <title>Your projects — admincms</title>
+    <meta name="description" content="Your account and your projects on the admincms control plane." />
+    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)" />
 
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&amp;family=Spline+Sans+Mono:wght@300..700&amp;display=swap"
     />
     <!-- ?v= is a cache buster: GitHub Pages serves these with max-age=14400. -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=16" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=17" />
     <!-- Styles authored in the visual builder land here; styles.css stays hand-written. -->
-    <link rel="stylesheet" href="assets/css/page.css?v=16" />
+    <link rel="stylesheet" href="assets/css/page.css?v=17" />
 
     <!--
       Who this page is for, taken from its entry in the Pages collection and
@@ -44,7 +47,7 @@
       (function () {
         var signedIn = false;
         try {
-          signedIn = Boolean(localStorage.getItem("qa.account"));
+          signedIn = Boolean(localStorage.getItem("admincms.account"));
         } catch (error) {
           /* private mode, or storage refused — treated as signed out */
         }
@@ -81,26 +84,24 @@
          script set, so it is right in the first frame. -->
     <header data-symbol="site-header" class="masthead">
       <a href="./" class="brand">
-        <span lang="ar" dir="rtl" class="brand__ar">قلم و آهار</span>
-        <span class="brand__latin">Qalam &amp; Ahar</span>
+        <span class="brand__name">admincms</span>
+        <span class="brand__tag">control plane</span>
       </a>
       <nav aria-label="Sections" data-list="pages.pages" class="masthead__nav">
         <a href="./">Home</a>
+        <a href="contact">Contact</a>
       </nav>
-      <a href="signup" class="btn btn--solid masthead__cta" data-account-when="out">
-        Sign up
-      </a>
-      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">
-        Your account
-      </a>
+      <a href="login" class="btn btn--solid masthead__cta" data-account-when="out">Sign in</a>
+      <a href="/admin" class="btn btn--ghost masthead__cta" data-account-when="in">Open the panel</a>
     </header>
 
     <main id="main">
       <section data-symbol="account-panel" class="account account--single">
         <header class="section-head">
           <p class="eyebrow">Your account</p>
-          <h1 class="section-head__title">Your account</h1>
+          <h1 class="section-head__title">Your projects</h1>
         </header>
+
         <div class="account__card account__card--signed-in">
           <p class="account__who">Signed in as <strong data-account-name></strong>.</p>
           <script>
@@ -109,18 +110,26 @@
                that holds it rather than a moment later. */
             (function () {
               try {
-                var name = localStorage.getItem("qa.account");
+                var name = localStorage.getItem("admincms.account");
                 if (name) document.querySelector("[data-account-name]").textContent = name;
               } catch (error) {}
             })();
           </script>
+
           <p class="account__note">
-            A new account can reach what it is given and nothing more. Ask the
-            bench if you need more than that.
+            Projects are created and run from the panel. A collaborator sees their own
+            and nobody else's; a root admin sees all of them.
           </p>
+
+          <div class="account__actions">
+            <a href="/admin" class="btn btn--solid">Open the panel</a>
+          </div>
+
           <!-- The forms bound to this account, drawn from their definitions in
                the panel so a designer adds a question without touching this. -->
           <div class="account__profiles" data-profile hidden></div>
+
+          <p class="account__title">Signing in</p>
 
           <!-- Filled by main.js from the account's registered passkeys, so the
                page says what is on the account rather than only offering to
@@ -128,35 +137,36 @@
           <div class="passkeys" data-passkey-list hidden></div>
 
           <div class="account__actions">
-            <button type="button" class="btn btn--solid" data-passkey-add>
+            <button type="button" class="btn btn--ghost" data-passkey-add>
               Add a passkey to this device
             </button>
             <button type="button" class="btn btn--ghost" data-account-sign-out>Sign out</button>
           </div>
           <p class="account__status" data-passkey-note hidden></p>
           <p class="account__note">
-            A passkey signs you in with the same face, fingerprint or PIN that
-            unlocks this device. Nothing to type, and nothing worth stealing —
-            the private half never leaves it.
+            A passkey signs you in with the same face, fingerprint or PIN that unlocks
+            this device. Nothing to type, and nothing worth stealing — the private half
+            never leaves it.
           </p>
         </div>
       </section>
     </main>
 
     <footer data-symbol="site-footer" class="colophon">
-      <p lang="ar" dir="rtl" class="colophon__ar">قلم و آهار</p>
+      <p class="colophon__mark">admincms</p>
       <p class="colophon__note">
-        Cut and cooked in a two-bench workshop. Nothing is kept in stock.
+        A control plane that ships itself. Projects run on their owner's account, from a
+        build nobody has to remember to deploy.
       </p>
       <ul data-list="site.contact.links" class="colophon__links">
+        <li><a href="/admin">The panel</a></li>
         <li>
-          <a href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://github.com/MahmoodKhalil57/admincms" rel="noopener" target="_blank">Source</a>
         </li>
-        <li><a href="mailto:bench@qalam-ahar.example">Email the bench</a></li>
       </ul>
     </footer>
 
-    <script src="assets/js/render.js?v=16"></script>
-    <script src="assets/js/main.js?v=16"></script>
+    <script src="assets/js/render.js?v=17"></script>
+    <script src="assets/js/main.js?v=17"></script>
   </body>
 </html>

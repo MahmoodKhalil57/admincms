@@ -4,31 +4,50 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="contact" />
-    <title>Write to the bench — Qalam & Ahar</title>
-    <meta name="description" content="Ask the workshop a question." />
+    <title>Contact — admincms</title>
+    <meta name="description" content="Ask the people who run this control plane a question." />
+    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)" />
 
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&amp;family=Spline+Sans+Mono:wght@300..700&amp;display=swap"
     />
-    <link rel="stylesheet" href="assets/css/styles.css?v=16" />
-    <link rel="stylesheet" href="assets/css/page.css?v=16" />
+    <!-- ?v= is a cache buster: GitHub Pages serves these with max-age=14400. -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=17" />
+    <!-- Styles authored in the visual builder land here; styles.css stays hand-written. -->
+    <link rel="stylesheet" href="assets/css/page.css?v=17" />
 
-    <!-- Open to anyone. The form underneath is not: it asks a stranger for an
-         address and asks a member for nothing, and the node decides which. -->
+    <!--
+      Who this page is for, taken from its entry in the Pages collection and
+      stamped here on export. It has to be in the markup rather than fetched,
+      because the decision below happens before the page is painted.
+    -->
     <meta name="page-access" content="public" />
     <meta name="page-redirect" content="" />
 
     <script>
-      /* The same head script every page carries: put last time's answer on
-         <html> so the masthead draws the right call to action in the first
-         frame, and leave for the right page if this is not the one. */
+      /*
+        Two jobs, both before the body exists.
+
+        It reads the hint the browser kept from last time and puts it on <html>,
+        so CSS can draw the right header and the right half of a page without
+        waiting for the server. And if this page is not for whoever that is, it
+        leaves for the page that is — replacing the entry rather than adding to
+        it, so Back does not bounce between the two.
+
+        The hint is a display preference, not a credential: it decides what is
+        drawn, never what is allowed. Every request is still authorised by the
+        session cookie, and main.js asks the server and corrects all of this
+        once the answer arrives.
+      */
       (function () {
         var signedIn = false;
         try {
-          signedIn = Boolean(localStorage.getItem("qa.account"));
+          signedIn = Boolean(localStorage.getItem("admincms.account"));
         } catch (error) {
           /* private mode, or storage refused — treated as signed out */
         }
@@ -60,79 +79,84 @@
       <p data-text="site.announcement"></p>
     </aside>
 
+    <!-- The masthead is a symbol: one drawing, placed on every page. Which
+         call to action it shows is decided by CSS from the attribute the head
+         script set, so it is right in the first frame. -->
     <header data-symbol="site-header" class="masthead">
       <a href="./" class="brand">
-        <span lang="ar" dir="rtl" class="brand__ar">قلم و آهار</span>
-        <span class="brand__latin">Qalam &amp; Ahar</span>
+        <span class="brand__name">admincms</span>
+        <span class="brand__tag">control plane</span>
       </a>
       <nav aria-label="Sections" data-list="pages.pages" class="masthead__nav">
         <a href="./">Home</a>
+        <a href="contact">Contact</a>
       </nav>
-      <a href="signup" class="btn btn--solid masthead__cta" data-account-when="out">
-        Sign up
-      </a>
-      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">
-        Your account
-      </a>
+      <a href="login" class="btn btn--solid masthead__cta" data-account-when="out">Sign in</a>
+      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">Your projects</a>
     </header>
 
     <main id="main">
-      <section data-symbol="contact-panel" class="account account--single">
+      <section class="account account--single">
         <header class="section-head">
-          <p class="eyebrow">Write to the bench</p>
-          <h1 class="section-head__title">Ask us anything</h1>
+          <p class="eyebrow">Get in touch</p>
+          <h1 class="section-head__title">Ask before you build</h1>
           <p class="section-head__blurb">
-            One of us reads every message. Expect a reply within a few days —
-            slower in the weeks a lot is being cut.
+            Questions about limits, plans, or what a project costs to run on your own
+            account. If you are asking for access, the
+            <a href="signup">invitation page</a> is the shorter route.
           </p>
         </header>
 
         <!--
-          The questions are not in this markup on purpose.
+          The fields are NOT written here.
 
-          `data-form-fields` means the node draws them, from the form of that
-          slug in the panel. A stranger is asked for their address; someone
-          signed in is not, because the node already has theirs and would
+          This form declares which backend form it is, and the node answers with
+          the field list at render time — so a question added in the panel
+          appears here without anybody editing this page. Writing them out would
+          only create a second copy to fall out of step, and the node would
           overwrite whatever was typed anyway.
 
           Which means a designer adds a question in the panel and it appears
           here, and nothing on this page has a rule of its own to fall out of
           step with.
         -->
-        <form
-          data-symbol="contact-form"
-          class="notify notify--stacked"
-          novalidate=""
-          data-form="contact"
-          data-success="Thank you — it is with the bench."
-          method="post"
-          action=""
-        >
-          <div data-form-fields>
-            <!-- Drawn before the node answers, and replaced once it does. Keeps
-                 the page from opening as an empty rectangle. -->
-            <p class="notify__note">Loading the form…</p>
-          </div>
-          <button type="submit" class="btn btn--solid">Send it</button>
-          <p role="status" aria-live="polite" class="notify__status"></p>
-        </form>
+        <div class="account__card">
+          <form
+            data-symbol="contact-form"
+            class="notify notify--stacked"
+            novalidate=""
+            data-form="contact"
+            data-success="Thank you — it is with us."
+            method="post"
+            action="https://admincms-dispatcher.the-montiapple.workers.dev/n/admincms/api/f/contact"
+          >
+            <div data-form-fields>
+              <!-- Drawn before the node answers, and replaced once it does. Keeps
+                   the page from opening as an empty rectangle. -->
+              <p class="notify__note">Loading the form…</p>
+            </div>
+            <button type="submit" class="btn btn--solid">Send it</button>
+            <p role="status" aria-live="polite" class="notify__status"></p>
+          </form>
+        </div>
       </section>
     </main>
 
     <footer data-symbol="site-footer" class="colophon">
-      <p lang="ar" dir="rtl" class="colophon__ar">قلم و آهار</p>
+      <p class="colophon__mark">admincms</p>
       <p class="colophon__note">
-        Cut and cooked in a two-bench workshop. Nothing is kept in stock.
+        A control plane that ships itself. Projects run on their owner's account, from a
+        build nobody has to remember to deploy.
       </p>
       <ul data-list="site.contact.links" class="colophon__links">
+        <li><a href="/admin">The panel</a></li>
         <li>
-          <a href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://github.com/MahmoodKhalil57/admincms" rel="noopener" target="_blank">Source</a>
         </li>
-        <li><a href="mailto:bench@qalam-ahar.example">Email the bench</a></li>
       </ul>
     </footer>
 
-    <script src="assets/js/render.js?v=16"></script>
-    <script src="assets/js/main.js?v=16"></script>
+    <script src="assets/js/render.js?v=17"></script>
+    <script src="assets/js/main.js?v=17"></script>
   </body>
 </html>

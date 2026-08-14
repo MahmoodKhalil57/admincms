@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Qalam & Ahar — live CMS preview
+   admincms — live CMS preview
    Replaces Sveltia's abstract field-by-field preview with the real page.
 
    How: Sveltia's Decap-compatible `CMS.registerPreviewTemplate()` renders a
@@ -24,7 +24,7 @@
 
   var SITE_BASE = new URL("..", location.href);
   var FONTS_URL =
-    "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap";
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Spline+Sans+Mono:wght@300..700&display=swap";
 
   if (!window.CMS || !window.PureRender) {
     console.warn("[preview] CMS or PureRender missing — live preview disabled.");
@@ -204,7 +204,7 @@
 
   /** Stage a symbol in isolation and render its content live: `entry` is the
       symbol (a draft of it, or the committed one), `overrides` replaces
-      committed content files with drafts (e.g. { craft: draftCraft }). */
+      committed content files with drafts (e.g. { steps: draftSteps }). */
   function stageSymbol(doc, entry, overrides) {
     var html = symbolHtml(entry.id);
     var fingerprint = (entry.id || "") + ":" + html.length;
@@ -236,7 +236,7 @@
   }
 
   /** The symbol whose Content source reaches into a given content file —
-      how the craft entry knows to preview as the "How it is made" symbol. */
+      how the steps entry knows to preview as the "How a project is made" symbol. */
   function consumerOf(fileKey) {
     var ids = Object.keys(committed.symbolEntries);
     for (var i = 0; i < ids.length; i += 1) {
@@ -263,8 +263,8 @@
 
   /** Where to scroll on first paint, so the edited data is on screen. */
   var FOCUS = {
-    catalog: "#lots",
-    craft: "#craft",
+    stack: "#stack",
+    steps: "#how",
     questions: "#questions",
     site: ".banner",
     pages: ".masthead",
@@ -378,19 +378,19 @@
      Every Sveltia field editor is wrapped in a light-DOM section carrying
      data-key-path (e.g. "items.2.title"). Focusing any field bubbles a
      focusin event out of the shadow DOM, so clicking into a field steers the
-     preview to the exact element that field feeds — the third catalog card,
+     preview to the exact element that field feeds — the third project card,
      the second question — and flashes it. */
 
   /** Map a field key path to the element it feeds. Order matters: most
       specific first. `m` is the regex match; index groups are item indexes. */
   var TARGET_RULES = {
-    catalog: [
-      [/^items\.(\d+)/, byIndex(".lot-grid .lot", "#lots")],
-      [/^items/, bySelector("#lots")],
+    stack: [
+      [/^items\.(\d+)/, byIndex(".spec-grid .spec", "#stack")],
+      [/^items/, bySelector("#stack")],
     ],
-    craft: [
-      [/^steps\.(\d+)/, byIndex(".steps .step", "#craft")],
-      [/^steps/, bySelector("#craft")],
+    steps: [
+      [/^items\.(\d+)/, byIndex(".steps .step", "#how")],
+      [/^items/, bySelector("#how")],
     ],
     questions: [
       [/^items\.(\d+)/, byIndex(".faq details", "#questions")],
@@ -400,7 +400,7 @@
       [/^announcement/, bySelector(".banner")],
       [/^contact\.links/, bySelector(".colophon__links")],
       [/^contact/, bySelector(".colophon")],
-      [/^backend/, bySelector("#notify")],
+      [/^backend/, bySelector(".hero .notify")],
     ],
     // Folder collection: key paths are entry fields (slug, title, nav_label…).
     pages: [[/^/, bySelector(".masthead__nav")]],
@@ -495,8 +495,8 @@
     };
   }
 
-  window.CMS.registerPreviewTemplate("catalog", sitePreview("catalog"));
-  window.CMS.registerPreviewTemplate("craft", sitePreview("craft"));
+  window.CMS.registerPreviewTemplate("stack", sitePreview("stack"));
+  window.CMS.registerPreviewTemplate("steps", sitePreview("steps"));
   window.CMS.registerPreviewTemplate("questions", sitePreview("questions"));
   window.CMS.registerPreviewTemplate("site", sitePreview("site"));
   // Editing Pages previews the menu live (nav renders from the draft list).

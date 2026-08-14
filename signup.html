@@ -4,19 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="signup" />
-    <title>Create an account — Qalam & Ahar</title>
-    <meta name="description" content="Create an account with the workshop." />
+    <title>Request access — admincms</title>
+    <meta name="description" content="Accounts on admincms are created by invitation. Ask a root admin for one." />
+    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)" />
 
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&amp;family=Spline+Sans+Mono:wght@300..700&amp;display=swap"
     />
     <!-- ?v= is a cache buster: GitHub Pages serves these with max-age=14400. -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=16" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=17" />
     <!-- Styles authored in the visual builder land here; styles.css stays hand-written. -->
-    <link rel="stylesheet" href="assets/css/page.css?v=16" />
+    <link rel="stylesheet" href="assets/css/page.css?v=17" />
 
     <!--
       Who this page is for, taken from its entry in the Pages collection and
@@ -44,7 +47,7 @@
       (function () {
         var signedIn = false;
         try {
-          signedIn = Boolean(localStorage.getItem("qa.account"));
+          signedIn = Boolean(localStorage.getItem("admincms.account"));
         } catch (error) {
           /* private mode, or storage refused — treated as signed out */
         }
@@ -81,69 +84,91 @@
          script set, so it is right in the first frame. -->
     <header data-symbol="site-header" class="masthead">
       <a href="./" class="brand">
-        <span lang="ar" dir="rtl" class="brand__ar">قلم و آهار</span>
-        <span class="brand__latin">Qalam &amp; Ahar</span>
+        <span class="brand__name">admincms</span>
+        <span class="brand__tag">control plane</span>
       </a>
       <nav aria-label="Sections" data-list="pages.pages" class="masthead__nav">
         <a href="./">Home</a>
+        <a href="contact">Contact</a>
       </nav>
-      <a href="signup" class="btn btn--solid masthead__cta" data-account-when="out">
-        Sign up
-      </a>
-      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">
-        Your account
-      </a>
+      <a href="login" class="btn btn--solid masthead__cta" data-account-when="out">Sign in</a>
+      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">Your projects</a>
     </header>
 
     <main id="main">
-      <section data-symbol="signup-form" class="account account--single">
+      <section class="account account--single">
         <header class="section-head">
-          <p class="eyebrow">Your account</p>
-          <h1 class="section-head__title">Create an account</h1>
+          <p class="eyebrow">Invitation only</p>
+          <h1 class="section-head__title">There is no sign-up button</h1>
           <p class="section-head__blurb">
-            We email you a six-digit code — there is no password to choose. It keeps your
-            place on the list and your past orders in one place.
+            Registration is disabled rather than hidden — the endpoint does not exist. A
+            control plane where anyone can make themselves an account is not a control
+            plane. Every account here begins as an invitation a root admin sent.
             Already have one? <a href="login">Sign in</a>.
           </p>
         </header>
-        <div class="account__card">
-          <form data-account="sign-up" novalidate onsubmit="return false">
-            <div data-account-step="email">
-              <div class="account__field">
-                <label for="sign-up-email">Email</label>
-                <input class="notify__input" id="sign-up-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
-              </div>
-              <button type="submit" class="btn btn--solid">Email me a code</button>
-            </div>
 
-            <div data-account-step="code" hidden>
-              <div class="account__field">
-                <label for="sign-up-otp">Six-digit code</label>
-                <input class="notify__input account__code" id="sign-up-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
-              </div>
-              <button type="submit" class="btn btn--solid">Create my account</button>
-              <button type="button" class="btn btn--ghost" data-account-restart>Use a different address</button>
+        <div class="account__card">
+          <!-- The same symbol the landing page carries, so the wording and the
+               form it posts to are edited in one place. -->
+          <form
+            data-symbol="request-access-form"
+            novalidate=""
+            class="notify"
+            data-form="request-access"
+            data-success="Noted. A root admin will be in touch with an invitation."
+            method="post"
+            action="https://admincms-dispatcher.the-montiapple.workers.dev/n/admincms/api/f/request-access"
+          >
+            <p class="notify__label">Ask for an invitation</p>
+            <div class="notify__row">
+              <input
+                type="email"
+                name="email"
+                required=""
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-label="Email address"
+                class="notify__input"
+              />
+              <button type="submit" class="btn btn--solid">Request access</button>
             </div>
-            <p class="account__status" data-account-note hidden></p>
+            <p class="notify__note">
+              Only a root admin can let someone in. One reply, either way.
+            </p>
+            <p role="status" aria-live="polite" class="notify__status"></p>
           </form>
+
+          <div class="account__aside">
+            <p class="account__or"><span>holding an invitation?</span></p>
+            <p class="account__note">
+              An invitation is a single-use link that expires. Opening it is what creates
+              the account and sets the role it was sent for — so the link itself is the
+              credential, and it is worth treating like one.
+            </p>
+            <div class="account__actions">
+              <a href="/admin/join" class="btn btn--ghost">Redeem an invitation</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer data-symbol="site-footer" class="colophon">
-      <p lang="ar" dir="rtl" class="colophon__ar">قلم و آهار</p>
+      <p class="colophon__mark">admincms</p>
       <p class="colophon__note">
-        Cut and cooked in a two-bench workshop. Nothing is kept in stock.
+        A control plane that ships itself. Projects run on their owner's account, from a
+        build nobody has to remember to deploy.
       </p>
       <ul data-list="site.contact.links" class="colophon__links">
+        <li><a href="/admin">The panel</a></li>
         <li>
-          <a href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://github.com/MahmoodKhalil57/admincms" rel="noopener" target="_blank">Source</a>
         </li>
-        <li><a href="mailto:bench@qalam-ahar.example">Email the bench</a></li>
       </ul>
     </footer>
 
-    <script src="assets/js/render.js?v=16"></script>
-    <script src="assets/js/main.js?v=16"></script>
+    <script src="assets/js/render.js?v=17"></script>
+    <script src="assets/js/main.js?v=17"></script>
   </body>
 </html>

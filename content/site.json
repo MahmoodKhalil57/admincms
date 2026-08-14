@@ -1,19 +1,19 @@
 {
-  "announcement": "Lot One opens to the list first. Nothing is held back for later.",
+  "announcement": "Projects are invitation-only while the fleet is small.",
   "backend": {
     "url": "https://admincms-dispatcher.the-montiapple.workers.dev/n/admincms",
-    "form": "early-access"
+    "form": "request-access"
   },
   "contact": {
-    "email": "bench@qalam-ahar.example",
+    "email": "admin@saastemly.com",
     "links": [
       {
-        "label": "Instagram",
-        "url": "https://instagram.com/"
+        "label": "The panel",
+        "url": "/admin"
       },
       {
-        "label": "Email the bench",
-        "url": "mailto:bench@qalam-ahar.example"
+        "label": "Source",
+        "url": "https://github.com/MahmoodKhalil57/admincms"
       }
     ]
   }

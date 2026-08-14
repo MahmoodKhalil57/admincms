@@ -1,9 +1,9 @@
 {
   "slug": "contact",
-  "title": "Write to the bench — Qalam & Ahar",
-  "description": "Ask the workshop a question.",
+  "title": "Contact — admincms",
+  "description": "Ask the people who run this control plane a question.",
   "access": "public",
   "redirect_to": "",
-  "nav_label": "Contact",
+  "nav_label": "",
   "nav_order": 50
 }

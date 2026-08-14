@@ -2,8 +2,8 @@
   "pages": [
     {
       "slug": "index",
-      "title": "Qalam & Ahar — a calligraphy supply workshop",
-      "description": "Reed pens cut to order, soot ink, and burnished ahar paper. The shop opens with Lot One.",
+      "title": "admincms — a project that keeps its own build current",
+      "description": "Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it.",
       "access": "public",
       "redirect_to": "",
       "nav_label": "",
@@ -11,17 +11,17 @@
     },
     {
       "slug": "contact",
-      "title": "Write to the bench — Qalam & Ahar",
-      "description": "Ask the workshop a question.",
+      "title": "Contact — admincms",
+      "description": "Ask the people who run this control plane a question.",
       "access": "public",
       "redirect_to": "",
-      "nav_label": "Contact",
+      "nav_label": "",
       "nav_order": 50
     },
     {
       "slug": "account",
-      "title": "Your account — Qalam & Ahar",
-      "description": "Your account with the workshop.",
+      "title": "Your projects — admincms",
+      "description": "Your account and your projects on the admincms control plane.",
       "access": "signed-in",
       "redirect_to": "login",
       "nav_label": "",
@@ -29,8 +29,8 @@
     },
     {
       "slug": "login",
-      "title": "Sign in — Qalam & Ahar",
-      "description": "Sign in to your account.",
+      "title": "Sign in — admincms",
+      "description": "Sign in to the admincms control plane.",
       "access": "signed-out",
       "redirect_to": "account",
       "nav_label": "",
@@ -38,8 +38,8 @@
     },
     {
       "slug": "signup",
-      "title": "Create an account — Qalam & Ahar",
-      "description": "Create an account with the workshop.",
+      "title": "Request access — admincms",
+      "description": "Accounts on admincms are created by invitation. Ask a root admin for one.",
       "access": "signed-out",
       "redirect_to": "account",
       "nav_label": "",

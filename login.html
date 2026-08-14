@@ -4,19 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="login" />
-    <title>Sign in — Qalam & Ahar</title>
-    <meta name="description" content="Sign in to your account." />
+    <title>Sign in — admincms</title>
+    <meta name="description" content="Sign in to the admincms control plane." />
+    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)" />
 
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&amp;family=Spline+Sans+Mono:wght@300..700&amp;display=swap"
     />
     <!-- ?v= is a cache buster: GitHub Pages serves these with max-age=14400. -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=16" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=17" />
     <!-- Styles authored in the visual builder land here; styles.css stays hand-written. -->
-    <link rel="stylesheet" href="assets/css/page.css?v=16" />
+    <link rel="stylesheet" href="assets/css/page.css?v=17" />
 
     <!--
       Who this page is for, taken from its entry in the Pages collection and
@@ -44,7 +47,7 @@
       (function () {
         var signedIn = false;
         try {
-          signedIn = Boolean(localStorage.getItem("qa.account"));
+          signedIn = Boolean(localStorage.getItem("admincms.account"));
         } catch (error) {
           /* private mode, or storage refused — treated as signed out */
         }
@@ -81,28 +84,25 @@
          script set, so it is right in the first frame. -->
     <header data-symbol="site-header" class="masthead">
       <a href="./" class="brand">
-        <span lang="ar" dir="rtl" class="brand__ar">قلم و آهار</span>
-        <span class="brand__latin">Qalam &amp; Ahar</span>
+        <span class="brand__name">admincms</span>
+        <span class="brand__tag">control plane</span>
       </a>
       <nav aria-label="Sections" data-list="pages.pages" class="masthead__nav">
         <a href="./">Home</a>
+        <a href="contact">Contact</a>
       </nav>
-      <a href="signup" class="btn btn--solid masthead__cta" data-account-when="out">
-        Sign up
-      </a>
-      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">
-        Your account
-      </a>
+      <a href="signup" class="btn btn--ghost masthead__cta" data-account-when="out">Request access</a>
+      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">Your projects</a>
     </header>
 
     <main id="main">
       <section data-symbol="signin-form" class="account account--single">
         <header class="section-head">
-          <p class="eyebrow">Your account</p>
+          <p class="eyebrow">Control plane</p>
           <h1 class="section-head__title">Sign in</h1>
           <p class="section-head__blurb">
             We email you a six-digit code. No password to remember, and none to lose.
-            New here? <a href="signup">Create an account</a>.
+            No invitation yet? <a href="signup">Ask for one</a>.
           </p>
         </header>
         <div class="account__card">
@@ -140,19 +140,20 @@
     </main>
 
     <footer data-symbol="site-footer" class="colophon">
-      <p lang="ar" dir="rtl" class="colophon__ar">قلم و آهار</p>
+      <p class="colophon__mark">admincms</p>
       <p class="colophon__note">
-        Cut and cooked in a two-bench workshop. Nothing is kept in stock.
+        A control plane that ships itself. Projects run on their owner's account, from a
+        build nobody has to remember to deploy.
       </p>
       <ul data-list="site.contact.links" class="colophon__links">
+        <li><a href="/admin">The panel</a></li>
         <li>
-          <a href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://github.com/MahmoodKhalil57/admincms" rel="noopener" target="_blank">Source</a>
         </li>
-        <li><a href="mailto:bench@qalam-ahar.example">Email the bench</a></li>
       </ul>
     </footer>
 
-    <script src="assets/js/render.js?v=16"></script>
-    <script src="assets/js/main.js?v=16"></script>
+    <script src="assets/js/render.js?v=17"></script>
+    <script src="assets/js/main.js?v=17"></script>
   </body>
 </html>

@@ -1,20 +1,24 @@
 {
   "items": [
     {
-      "title": "Can I order before the shop opens?",
-      "body": "No. Lot One is cut in a single run and every piece goes to the list in the order names came in. Adding your name is the whole queue."
+      "title": "Who pays for a project?",
+      "body": "The collaborator whose account it was built on. A project is a plain Worker with a D1 database, a bucket and a namespace, which is free at small scale and billed to them at any other."
     },
     {
-      "title": "Do you cut for left hands?",
-      "body": "Yes. Say so when you order and the qatt is reversed. There is no extra charge and no extra wait."
+      "title": "Can I sign up without an invitation?",
+      "body": "No. Sign-up is disabled rather than hidden — the endpoint does not exist. A root admin creates the invitation, and accepting it is what makes the account."
     },
     {
-      "title": "How long does a reed pen last?",
-      "body": "A season of daily practice, then it wants re-cutting. We send a qat'ah with every pen and instructions for the second cut."
+      "title": "What does \"always the latest image\" actually mean?",
+      "body": "Every project records the build it is running, and the build itself is fetched from a public release that always resolves to the newest one. A project that is behind is a project waiting to be rolled forward, not one pinned to an old version."
     },
     {
-      "title": "Do you ship outside the country?",
-      "body": "Not for Lot One. Ink is a problem at customs and we would rather solve it properly than lose your parcel."
+      "title": "Can a project create projects of its own?",
+      "body": "Yes — a project runs the same image, so it can switch this on and become a control plane itself. That falls out of the arrangement rather than being designed into it."
+    },
+    {
+      "title": "What happens when a connection expires?",
+      "body": "Cloudflare grants no refresh token, so a connection stops working on a date and is reconnected in a browser. Provisioning fails saying so rather than half-creating a project."
     }
   ]
 }

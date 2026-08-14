@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Qalam & Ahar — runtime enhancement
+   admincms — runtime enhancement
    No build step, and nothing here is load-bearing for reading the page: the
    words and the catalog are baked into index.html (by hand or by the visual
    builder in /static-admin/builder.html). This script only
@@ -361,8 +361,8 @@
       // Remembered so the next visit paints straight into the right state. A
       // display hint, never a credential: the server is asked every time.
       try {
-        if (signedIn) localStorage.setItem("qa.account", name);
-        else localStorage.removeItem("qa.account");
+        if (signedIn) localStorage.setItem("admincms.account", name);
+        else localStorage.removeItem("admincms.account");
       } catch (error) {
         /* storage refused; the page still works, it just flashes once */
       }
@@ -877,11 +877,11 @@
       applyForms(content);
       applyAccounts(content);
 
-      var lots = document.querySelectorAll(".lot");
-      lots.forEach(function (node, index) {
+      var cards = document.querySelectorAll(".spec");
+      cards.forEach(function (node, index) {
         node.style.setProperty("--reveal-delay", index * 70 + "ms");
       });
-      reveal(lots);
+      reveal(cards);
     });
   });
 })();

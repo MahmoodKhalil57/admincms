@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "index": "01",
+      "status": "Created first",
+      "title": "A database",
+      "blurb": "A D1 database named from the slug, carrying the schema migrations that shipped inside the same image as the code.",
+      "note": "binding: DB"
+    },
+    {
+      "index": "02",
+      "status": "Kept on delete",
+      "title": "A bucket",
+      "blurb": "R2 storage for whatever the project holds. Deleting a project leaves it standing — it is not ours to destroy.",
+      "note": "binding: MEDIA"
+    },
+    {
+      "index": "03",
+      "status": "Per project",
+      "title": "A namespace",
+      "blurb": "KV for sessions, with a signing secret generated per project — so one project's sessions are worthless in another.",
+      "note": "binding: KV"
+    },
+    {
+      "index": "04",
+      "status": "Plain worker",
+      "title": "A worker",
+      "blurb": "One ordinary Worker, not a dispatch namespace. It runs on the plan a collaborator already has, with no add-on to buy.",
+      "note": "answers on workers.dev"
+    }
+  ]
+}

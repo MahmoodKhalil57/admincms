@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Qalam & Ahar — visual page builder
+   admincms — visual page builder
    GrapesJS (pinned from a CDN, like Sveltia) composing the real site.
    No build step anywhere; this file is the whole integration.
 
@@ -54,7 +54,7 @@
   var TOKEN_KEY = "pure-builder.github-token";
   var SVELTIA_USER_KEY = "sveltia-cms.user";
   var FONTS_URL =
-    "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap";
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Spline+Sans+Mono:wght@300..700&display=swap";
   var PAGE_CSS_HEADER =
     "/* Written by the visual builder (static-admin/builder.html).\n" +
     "   Hand edits here are overwritten on the next builder save — put\n" +
@@ -72,7 +72,7 @@
 
   var state = {
     editor: null,
-    content: null, // { site, landing, catalog, pages }
+    content: null, // { site, stack, steps, questions, pages }
     pages: [], // declared pages from content/pages.json
     symbols: [], // symbol registry from content/symbols.json
     newSymbolIds: [], // registry rows minted in this session ("Make reusable")
@@ -85,6 +85,7 @@
     hadBlocksFile: false,
     symbolMode: null, // symbol id while the workbench stage is open
     bakedBound: {}, // symbol id -> items snapshot at last bake (write-back baseline)
+    pageSeeds: {}, // slug -> body markup of the served page, for undrawn pages
     embedded: window.self !== window.top, // inside the dashboard (shell.js)
   };
 
@@ -168,7 +169,7 @@
   }
 
   /** Which content files the symbols' Content sources reach into —
-      catalog.items -> catalog, craft.steps -> craft — plus the always-needed
+      stack.items -> stack, steps.items -> steps — plus the always-needed
       site and pages. Content loading is driven by the bindings. */
   function sourceRoots(symbols) {
     var roots = { site: true, pages: true };
@@ -226,22 +227,61 @@
       });
   }
 
+  /** The editable half of a page: its body, minus the scripts, which are
+      re-added fresh on export. */
+  function pageBodyFrom(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    doc.body.querySelectorAll("script").forEach(function (node) {
+      node.remove();
+    });
+    return doc.body.innerHTML;
+  }
+
+  function loadPageBody(path) {
+    return siteFetch(path)
+      .then(function (res) {
+        if (!res.ok) throw new Error(path + ": HTTP " + res.status);
+        return res.text();
+      })
+      .then(pageBodyFrom);
+  }
+
   /** The one-time import: only runs while content/page.grapes.json does not
       exist yet. After the first save the project file is the source of truth
       and the HTML is never parsed into the editor again. */
   function loadSeedHtml() {
-    return siteFetch("index.html")
-      .then(function (res) {
-        if (!res.ok) throw new Error("index.html: HTTP " + res.status);
-        return res.text();
-      })
-      .then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        doc.body.querySelectorAll("script").forEach(function (node) {
-          node.remove();
+    return loadPageBody("index.html");
+  }
+
+  /**
+   * Body markup for every declared page, keyed by slug.
+   *
+   * The project file has a drawing for the pages somebody has opened in the
+   * builder, and nothing for the rest — but the save path exports EVERY
+   * declared page. Without a seed, a page whose drawing does not exist yet is
+   * added as an empty document and then written over a hand-written file, so
+   * one save of an unrelated page silently blanks login, signup and account.
+   *
+   * So a missing drawing is seeded from what the site is actually serving.
+   * A page with no file yet (declared in Sveltia, never exported) simply has
+   * no seed and starts empty, which is correct — there is nothing to lose.
+   */
+  function loadPageSeeds() {
+    var slugs = declaredPages().map(function (decl) {
+      return decl.slug;
+    });
+
+    return Promise.all(
+      slugs.map(function (slug) {
+        return loadPageBody(slug + ".html").catch(function () {
+          return null;
         });
-        return doc.body.innerHTML;
+      })
+    ).then(function (bodies) {
+      slugs.forEach(function (slug, index) {
+        if (bodies[index] != null) state.pageSeeds[slug] = bodies[index];
       });
+    });
   }
 
   /* --- pages -------------------------------------------------------------------
@@ -381,7 +421,11 @@
 
     pages.forEach(function (decl) {
       if (!findProjectPage(decl.slug)) {
-        editor.Pages.add({ name: decl.slug, component: "" });
+        // Seeded from the served file where there is one — see loadPageSeeds.
+        editor.Pages.add({
+          name: decl.slug,
+          component: state.pageSeeds[decl.slug] || "",
+        });
       }
     });
 
@@ -954,6 +998,8 @@
         return refreshStructure();
       })
       .then(loadMissingRoots)
+      // A page declared in Sveltia since boot has no drawing and no seed yet.
+      .then(loadPageSeeds)
       .then(function () {
         // The symbol workbench's stage page is scaffolding, never content:
         // take it down before serializing and exporting, restore it after.
@@ -1393,11 +1439,15 @@
         }
         state.symbols = ((results[4] || {}).symbols || []).slice();
         autoConnectGithub();
-        return projectData
-          ? { projectData: projectData }
-          : loadSeedHtml().then(function (html) {
-              return { components: html };
-            });
+        // Seeds first: syncPages runs on the editor's load event and needs
+        // them, or every undrawn page is added empty.
+        return loadPageSeeds().then(function () {
+          return projectData
+            ? { projectData: projectData }
+            : loadSeedHtml().then(function (html) {
+                return { components: html };
+              });
+        });
       })
       .then(function (source) {
         var options = {

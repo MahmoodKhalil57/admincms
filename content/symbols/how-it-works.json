@@ -1,0 +1,8 @@
+{
+  "id": "how-it-works",
+  "name": "How a project is made",
+  "binding": {
+    "type": "none"
+  },
+  "source": "steps.items"
+}

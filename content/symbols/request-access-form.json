@@ -1,0 +1,9 @@
+{
+  "id": "request-access-form",
+  "name": "Request access form",
+  "binding": {
+    "type": "form",
+    "form": "request-access",
+    "success_note": "Noted. A root admin will be in touch with an invitation."
+  }
+}

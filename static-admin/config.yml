@@ -6,7 +6,7 @@
 #
 # The split between this CMS and the visual builder (/static-admin/builder.html):
 # the CMS edits DATA — lists and settings that render the same way every
-# time (catalog items, steps, questions, links, the announcement). The words
+# time (the project pieces, steps, questions, links, the announcement). The words
 # and layout of the page itself are edited visually in the builder, which
 # owns index.html. Headings, the hero, and the page <head> are not here on
 # purpose.
@@ -29,24 +29,25 @@ backend:
 media_folder: media/uploads
 public_folder: /media/uploads
 
-site_url: https://mahmoodkhalil57.github.io/admincms/
-display_url: https://mahmoodkhalil57.github.io/admincms/
+site_url: https://admin.saastemly.com/
+display_url: https://admin.saastemly.com/
 
 collections:
   - name: content
     label: Content
     icon: description
     files:
-      - name: craft
-        label: How a pen is cut
-        file: content/craft.json
+      - name: steps
+        label: How a project is made
+        file: content/steps.json
         format: json
         description: >-
-          The three cuts. Rendered through the “How it is made” symbol's
-          drawn template (Symbols → How it is made).
+          The steps a collaborator goes through. Rendered through the “How a
+          project is made” symbol's drawn template (Symbols → How a project is
+          made).
         fields:
           - label: Steps
-            name: steps
+            name: items
             widget: list
             label_singular: Step
             summary: "{{fields.title}}"
@@ -72,28 +73,31 @@ collections:
               - { label: Question, name: title, widget: string }
               - { label: Answer, name: body, widget: text }
 
-      - name: catalog
-        label: Catalog
-        file: content/catalog.json
+      - name: stack
+        label: What a project is given
+        file: content/stack.json
         format: json
         description: >-
-          The items shown in the Lot One grid, rendered through the “Lot One
-          grid” symbol's drawn template.
+          The pieces every project is provisioned with, rendered through the
+          “What a project is given” symbol's drawn template.
         fields:
           - label: Items
             name: items
             widget: list
-            label_singular: Item
-            summary: "{{fields.lot}} — {{fields.title}}"
+            label_singular: Piece
+            summary: "{{fields.index}} — {{fields.title}}"
             fields:
-              - { label: Lot number, name: lot, widget: string, hint: "Shown as “Lot 01”." }
+              - label: Step number
+                name: index
+                widget: string
+                hint: "Shown as “Step 01”. They are created in this order."
               - { label: Title, name: title, widget: string }
               - { label: Description, name: blurb, widget: text, required: false }
-              - label: Price
-                name: price
+              - label: Note
+                name: note
                 widget: string
                 required: false
-                hint: Free text, so you can write “From 34” or “26 for 25 sheets”.
+                hint: "The small line at the foot of the card, e.g. “binding: DB”."
               - label: Status
                 name: status
                 widget: select
@@ -104,17 +108,16 @@ collections:
                 # the field has a value, hanging the whole entry editor.
                 options:
                   - { label: Not set, value: "" }
-                  - { label: Opens first, value: Opens first }
-                  - { label: Pre-order, value: Pre-order }
-                  - { label: 30 made, value: 30 made }
-                  - { label: 12 made, value: 12 made }
-                  - { label: Sold out, value: Sold out }
-              - { label: Photograph, name: image, widget: image, required: false }
-              - label: Photograph description
+                  - { label: Created first, value: Created first }
+                  - { label: Kept on delete, value: Kept on delete }
+                  - { label: Per project, value: Per project }
+                  - { label: Plain worker, value: Plain worker }
+              - { label: Image, name: image, widget: image, required: false }
+              - label: Image description
                 name: image_alt
                 widget: string
                 required: false
-                hint: Read aloud by screen readers. Describe the object, not the photo.
+                hint: Read aloud by screen readers. Describe the thing, not the picture.
 
   # Pages and Symbols are where things are CREATED and BOUND: Sveltia owns
   # what a page or symbol IS (slug, title, backend binding); the visual
@@ -228,7 +231,7 @@ collections:
             required: false
             hint: >-
               Only used when type is Form: the form's slug in admin-cms.json,
-              e.g. opening-notice.
+              e.g. request-access.
           - label: Message after submitting
             name: success_note
             widget: string
@@ -247,7 +250,7 @@ collections:
         required: false
         hint: >-
           Renders another collection's items through this symbol's template —
-          e.g. catalog.items for the Lot One grid. Leave empty to use the
+          e.g. stack.items for the project pieces. Leave empty to use the
           Content items below.
       - label: Content items
         name: items
@@ -284,7 +287,7 @@ collections:
             name: backend
             widget: object
             hint: >-
-              The saastarter4-emdash instance that receives sign-ups. Neither
+              The adminCms node that receives access requests. Neither
               value is a secret — this repository is public.
             fields:
               - label: Backend URL
@@ -292,13 +295,13 @@ collections:
                 widget: string
                 required: false
                 hint: >-
-                  e.g. https://saastarter4-emdash.workers.dev — leave empty and the
+                  e.g. https://admincms-dispatcher.workers.dev/n/admincms — leave empty and the
                   form falls back to the visitor's mail app.
               - label: Form
                 name: form
                 widget: string
                 required: false
-                hint: The form's slug in the backend admin, e.g. opening-notice.
+                hint: The form's slug in the backend admin, e.g. request-access.
           - label: Contact
             name: contact
             widget: object
@@ -306,7 +309,7 @@ collections:
               - label: Email
                 name: email
                 widget: string
-                hint: Where the sign-up form sends people when no form endpoint is set.
+                hint: Where the request form sends people when no form endpoint is set.
               - label: Footer links
                 name: links
                 widget: list
@@ -333,7 +336,7 @@ collections:
     # The other half of the node's forms table. Saving here applies the
     # declaration to the node; saving a form there writes back to this file.
     sync: "forms"
-    # The site's sign-up form is markup baked into index.html; no page reads
+    # The site's request form is markup baked into index.html; no page reads
     # this file at render time. Previewing the site here would suggest editing
     # it changes that page, so the panel previews the forms themselves.
     preview: "forms"

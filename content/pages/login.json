@@ -1,7 +1,7 @@
 {
   "slug": "login",
-  "title": "Sign in — Qalam & Ahar",
-  "description": "Sign in to your account.",
+  "title": "Sign in — admincms",
+  "description": "Sign in to the admincms control plane.",
   "access": "signed-out",
   "redirect_to": "account",
   "nav_label": "",

@@ -1,7 +1,7 @@
 {
   "slug": "account",
-  "title": "Your account — Qalam & Ahar",
-  "description": "Your account with the workshop.",
+  "title": "Your projects — admincms",
+  "description": "Your account and your projects on the admincms control plane.",
   "access": "signed-in",
   "redirect_to": "login",
   "nav_label": "",

@@ -1,25 +1,37 @@
 <!doctype html>
-<html lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="canonical" href="./">
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="./" />
 
     <!-- The head is hand-owned: the visual builder preserves it verbatim on
          every save. Edit titles and descriptions right here. -->
-    <title>Qalam &amp; Ahar — a calligraphy supply workshop</title>
-    <meta name="description" content="Reed pens cut to order, soot ink, and burnished ahar paper. The shop opens with Lot One.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Qalam &amp; Ahar — a calligraphy supply workshop">
-    <meta property="og:description" content="Reed pens cut to order, soot ink, and burnished ahar paper. The shop opens with Lot One.">
-    <meta name="theme-color" content="#191016">
+    <title>admincms — a project that keeps its own build current</title>
+    <meta
+      name="description"
+      content="Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="admincms — a project that keeps its own build current" />
+    <meta
+      property="og:description"
+      content="Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it."
+    />
+    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)" />
 
-    <link rel="icon" href="data:,">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
-    <link rel="stylesheet" href="assets/css/styles.css?v=16">
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&amp;family=Spline+Sans+Mono:wght@300..700&amp;display=swap"
+    />
+    <!-- ?v= is a cache buster: GitHub Pages serves these with max-age=14400. -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=17" />
     <!-- Styles authored in the visual builder land here; styles.css stays hand-written. -->
-    <link rel="stylesheet" href="assets/css/page.css?v=16">
+    <link rel="stylesheet" href="assets/css/page.css?v=17" />
 
     <!--
       Who this page is for, taken from its entry in the Pages collection and
@@ -47,7 +59,7 @@
       (function () {
         var signedIn = false;
         try {
-          signedIn = Boolean(localStorage.getItem("qa.account"));
+          signedIn = Boolean(localStorage.getItem("admincms.account"));
         } catch (error) {
           /* private mode, or storage refused — treated as signed out */
         }
@@ -71,17 +83,433 @@
         if (wrong && to) location.replace(next || to);
       })();
     </script>
-
   </head>
 
-  <body><a href="#main" class="skip">Skip to content</a><aside aria-label="Announcement" data-when="site.announcement" class="banner"><p data-text="site.announcement">Lot One opens to the list first. Nothing is held back for later.</p></aside><header data-symbol="site-header" class="masthead"><a href="#main" class="brand"><span lang="ar" dir="rtl" class="brand__ar">قلم و آهار</span><span class="brand__latin">Qalam &amp; Ahar</span></a><!-- Renders from content/pages.json once any page has a menu label;
-           until then these hand-written section links stand. --><nav aria-label="Sections" data-list="pages.pages" class="masthead__nav"><a href="#lots">Lot One</a><a href="#craft">The cut</a><a href="#questions">Questions</a></nav><a href="signup" class="btn btn--solid masthead__cta" data-account-when="out">Sign up</a><a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">Your account</a></header><main id="main"><section id="notify" class="hero"><div class="hero__lede"><p class="eyebrow">Opening this winter</p><h1 class="hero__headline">A penn is not bought. It is cut for the hand that will hold it.
-          </h1><p class="hero__sub">
-            We cut reed pens to your nib angle, cook our own soot ink, and burnish paper the slow
-            way. Four items open the shop. Put your name down and you will hear first.
-          </p><!-- The sign-up form is a symbol: drawn once in the builder,
-               bound to a backend form in the CMS (Symbols -> Sign-up form),
-               placed here and in the closer. Ids are avoided on purpose so
-               instances can repeat without duplicating them. --><form data-symbol="opening-notice-form" novalidate="" id="icisk" class="notify" data-form="opening-notice" data-success="You are on the list. Watch your inbox." method="post" action="https://tenantone-aug2026.saastemly.com/api/f/opening-notice"><p id="i7kyi" class="notify__label">Get the opening notice</p><div id="in0t2" class="notify__row"><input type="email" name="email" required="" autocomplete="email" placeholder="you@example.com" aria-label="Email address" id="igue6" class="notify__input"><button type="submit" id="i3dh8" class="btn btn--solid">Put my name down</button></div><p id="ijpfn" class="notify__note">One message when the shop opens. Nothing else, ever.</p><p role="status" aria-live="polite" id="i5mk5" class="notify__status"></p></form></div><div aria-hidden="true" class="wordmark"><span lang="ar" dir="rtl" class="wordmark__ar">قَلَم</span><span class="wordmark__nib"></span></div></section><section id="lots" data-symbol="lot-one" class="lots"><header id="ioyobx" class="section-head"><p id="i8xoy2" class="eyebrow">Lot One</p><h2 id="ie71dg" class="section-head__title">The four that open the shop</h2><p id="iwiqcu" class="section-head__blurb">Each lot is cut, cooked, or burnished in one run, then the run closes. Numbers are the order they leave the bench.</p></header><ol data-list="symbol:items" id="ie8jdn" class="lot-grid"><template data-item=""><li id="i098zj" class="lot"><figure data-img="item.image" data-img-alt="item.image_alt" data-img-empty="lot__figure--empty" id="i3d955" class="lot__figure lot__figure--empty"></figure><p id="ia4ppi" class="lot__meta"><span id="ifa18j">Lot <span data-text="item.lot" id="i98gr9">01</span></span><span data-text="item.status" id="issfpm" class="lot__status">Opens first</span></p><h3 data-text="item.title" id="ik08d4" class="lot__title">Java reed pen, cut to your angle</h3><p data-text="item.blurb" id="iuzvkm" class="lot__blurb">Seasoned three years, cut at the qatt you name. Ships with a bone qat'ah for the second cut.</p><p data-text="item.price" id="iku5zi" class="lot__price">From 34</p></li></template><li id="i098zj" class="lot"><figure data-img="item.image" data-img-alt="item.image_alt" data-img-empty="lot__figure--empty" id="i3d955" class="lot__figure lot__figure--empty"></figure><p id="ia4ppi" class="lot__meta"><span id="ifa18j">Lot <span data-text="item.lot" id="i98gr9">01</span></span><span data-text="item.status" id="issfpm" class="lot__status">Opens first</span></p><h3 data-text="item.title" id="ik08d4" class="lot__title">Java reed pen, cut to your angle</h3><p data-text="item.blurb" id="iuzvkm" class="lot__blurb">Seasoned three years, cut at the qatt you name. Ships with a bone qat'ah for the second cut.</p><p data-text="item.price" id="iku5zi" class="lot__price">From 34</p></li><li id="i098zj" class="lot"><figure data-img="item.image" data-img-alt="item.image_alt" data-img-empty="lot__figure--empty" id="i3d955" class="lot__figure lot__figure--empty"></figure><p id="ia4ppi" class="lot__meta"><span id="ifa18j">Lot <span data-text="item.lot" id="i98gr9">02</span></span><span data-text="item.status" id="issfpm" class="lot__status">30 made</span></p><h3 data-text="item.title" id="ik08d4" class="lot__title">Lamp-black ink, one cooking</h3><p data-text="item.blurb" id="iuzvkm" class="lot__blurb">Soot, gum arabic, and a long stir. Thirty bottles from a single pot, then the pot is done.</p><p data-text="item.price" id="iku5zi" class="lot__price">18</p></li><li id="i098zj" class="lot"><figure data-img="item.image" data-img-alt="item.image_alt" data-img-empty="lot__figure--empty" id="i3d955" class="lot__figure lot__figure--empty"></figure><p id="ia4ppi" class="lot__meta"><span id="ifa18j">Lot <span data-text="item.lot" id="i98gr9">03</span></span><span data-text="item.status" id="issfpm" class="lot__status">Opens first</span></p><h3 data-text="item.title" id="ik08d4" class="lot__title">Ahar paper, burnished by hand</h3><p data-text="item.blurb" id="iuzvkm" class="lot__blurb">Sized with starch, dried flat, then run under agate until the surface refuses to bleed.</p><p data-text="item.price" id="iku5zi" class="lot__price">26 for 25 sheets</p></li><li id="i098zj" class="lot"><figure data-img="item.image" data-img-alt="item.image_alt" data-img-empty="lot__figure--empty" id="i3d955" class="lot__figure lot__figure--empty"></figure><p id="ia4ppi" class="lot__meta"><span id="ifa18j">Lot <span data-text="item.lot" id="i98gr9">04</span></span><span data-text="item.status" id="issfpm" class="lot__status">12 made</span></p><h3 data-text="item.title" id="ik08d4" class="lot__title">Walnut pen case</h3><p data-text="item.blurb" id="iuzvkm" class="lot__blurb">Holds four pens and a bottle upright. Lacquered inside, oiled outside, no hardware.</p><p data-text="item.price" id="iku5zi" class="lot__price">95</p></li></ol></section><section id="craft" data-symbol="how-its-made" class="craft"><header id="ibdu9h" class="section-head"><p id="ikx1mu" class="eyebrow">How a pen is cut</p><h2 id="i6au3c" class="section-head__title">Three cuts, in this order, no going back</h2></header><ol data-list="symbol:items" id="iyvcib" class="steps"><template data-item=""><li id="ick7hn" class="step"><h3 data-text="item.title" id="ipqimc" class="step__title">The shoulder</h3><p data-text="item.body" id="i4dask" class="step__body">The reed is opened at a long shallow angle so the ink has somewhere to sit. Cut it short and the pen runs dry mid-letter.</p></li></template><li id="ick7hn" class="step"><h3 data-text="item.title" id="ipqimc" class="step__title">The shoulder</h3><p data-text="item.body" id="i4dask" class="step__body">The reed is opened at a long shallow angle so the ink has somewhere to sit. Cut it short and the pen runs dry mid-letter.</p></li><li id="ick7hn" class="step"><h3 data-text="item.title" id="ipqimc" class="step__title">The slit</h3><p data-text="item.body" id="i4dask" class="step__body">One press splits the nib down the centre. It has to stop exactly where the shoulder ends, or the two halves will spread under pressure.</p></li><li id="ick7hn" class="step"><h3 data-text="item.title" id="ipqimc" class="step__title">The qatt</h3><p data-text="item.body" id="i4dask" class="step__body">The tip is trimmed against the qat'ah at the angle your script needs — flat for thuluth, oblique for nastaliq. This is the cut you cannot take back.</p></li></ol></section><section id="questions" data-symbol="questions" class="questions"><h2 id="ivvzrw" class="section-head__title">Questions</h2><div data-list="symbol:items" id="is8njf" class="faq"><template data-item=""><details id="im9e5u"><summary data-text="item.title" id="inacwu">Can I order before the shop opens?</summary><p data-text="item.body" id="iownze">No. Lot One is cut in a single run and every piece goes to the list in the order names came in. Adding your name is the whole queue.</p></details></template><details id="im9e5u"><summary data-text="item.title" id="inacwu">Can I order before the shop opens?</summary><p data-text="item.body" id="iownze">No. Lot One is cut in a single run and every piece goes to the list in the order names came in. Adding your name is the whole queue.</p></details><details id="im9e5u"><summary data-text="item.title" id="inacwu">Do you cut for left hands?</summary><p data-text="item.body" id="iownze">Yes. Say so when you order and the qatt is reversed. There is no extra charge and no extra wait.</p></details><details id="im9e5u"><summary data-text="item.title" id="inacwu">How long does a reed pen last?</summary><p data-text="item.body" id="iownze">A season of daily practice, then it wants re-cutting. We send a qat'ah with every pen and instructions for the second cut.</p></details><details id="im9e5u"><summary data-text="item.title" id="inacwu">Do you ship outside the country?</summary><p data-text="item.body" id="iownze">Not for Lot One. Ink is a problem at customs and we would rather solve it properly than lose your parcel.</p></details></div></section><section class="closer"><h2 class="closer__title">The shop opens once. Be on the list.</h2><form data-symbol="opening-notice-form" novalidate="" id="ihflyx" class="notify" data-form="opening-notice" data-success="You are on the list. Watch your inbox." method="post" action="https://tenantone-aug2026.saastemly.com/api/f/opening-notice"><p id="ieobhj" class="notify__label">Get the opening notice</p><div id="i7ndvk" class="notify__row"><input type="email" name="email" required="" autocomplete="email" placeholder="you@example.com" aria-label="Email address" id="iydtdm" class="notify__input"><button type="submit" id="i81vck" class="btn btn--solid">Put my name down</button></div><p id="i1wfse" class="notify__note">One message when the shop opens. Nothing else, ever.</p><p role="status" aria-live="polite" id="ipvxoy" class="notify__status"></p></form></section></main><footer data-symbol="site-footer" class="colophon"><p lang="ar" dir="rtl" class="colophon__ar">قلم و آهار</p><p class="colophon__note">
-        Cut and cooked in a two-bench workshop. Nothing is kept in stock.
-      </p><ul data-list="site.contact.links" class="colophon__links"><li><a href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a></li><li><a href="mailto:bench@qalam-ahar.example">Email the bench</a></li></ul></footer><script src="assets/js/render.js?v=16"></script><script src="assets/js/main.js?v=16"></script></body></html>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <aside aria-label="Announcement" data-when="site.announcement" class="banner">
+      <p data-text="site.announcement">
+        Projects are invitation-only while the fleet is small.
+      </p>
+    </aside>
+
+    <!-- The masthead is a symbol: one drawing, placed on every page. Which
+         call to action it shows is decided by CSS from the attribute the head
+         script set, so it is right in the first frame. -->
+    <header data-symbol="site-header" class="masthead">
+      <a href="./" class="brand">
+        <span class="brand__name">admincms</span>
+        <span class="brand__tag">control plane</span>
+      </a>
+      <!-- Renders from content/pages.json once any page has a menu label;
+           until then these hand-written section links stand. -->
+      <nav aria-label="Sections" data-list="pages.pages" class="masthead__nav">
+        <a href="#stack">What you get</a>
+        <a href="#how">How it works</a>
+        <a href="#access">Access</a>
+        <a href="#questions">Questions</a>
+        <a href="contact">Contact</a>
+      </nav>
+      <a href="login" class="btn btn--solid masthead__cta" data-account-when="out">Sign in</a>
+      <a href="account" class="btn btn--ghost masthead__cta" data-account-when="in">Your projects</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero__lede">
+          <p class="eyebrow">Layer three · always current</p>
+          <h1 class="hero__headline">
+            Hand a collaborator a project. It keeps <em>the newest build</em> by itself.
+          </h1>
+          <p class="hero__sub">
+            A project is a whole control panel — worker, database, storage, sessions —
+            provisioned on the collaborator's own Cloudflare account in about a minute.
+            Nobody deploys it afterwards. When a new image is published, every project
+            takes it.
+          </p>
+
+          <!-- The request form is a symbol: drawn once in the builder, bound to
+               a backend form in the CMS (Symbols → Request access), placed here
+               and in the closer. Ids are avoided on purpose so instances can
+               repeat without duplicating them. -->
+          <form
+            data-symbol="request-access-form"
+            novalidate=""
+            class="notify"
+            data-form="request-access"
+            data-success="Noted. A root admin will be in touch with an invitation."
+            method="post"
+            action="https://admincms-dispatcher.the-montiapple.workers.dev/n/admincms/api/f/request-access"
+          >
+            <p class="notify__label">Ask for an invitation</p>
+            <div class="notify__row">
+              <input
+                type="email"
+                name="email"
+                required=""
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-label="Email address"
+                class="notify__input"
+              />
+              <button type="submit" class="btn btn--solid">Request access</button>
+            </div>
+            <p class="notify__note">
+              Only a root admin can let someone in. One reply, either way.
+            </p>
+            <p role="status" aria-live="polite" class="notify__status"></p>
+          </form>
+        </div>
+
+        <!-- The plate: one project's record, printed the way the machine would
+             print it. It is the argument for the product, made as data. -->
+        <aside class="plate" aria-label="Example project record">
+          <div class="plate__head">
+            <p class="plate__title">Project record</p>
+            <span class="plate__live">live</span>
+          </div>
+          <dl class="plate__rows">
+            <div class="plate__row">
+              <dt class="plate__key">slug</dt>
+              <dd class="plate__val">northwind</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">worker</dt>
+              <dd class="plate__val">p-northwind</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">database</dt>
+              <dd class="plate__val">p-northwind · D1</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">storage</dt>
+              <dd class="plate__val">p-northwind-media · R2</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">sessions</dt>
+              <dd class="plate__val">p-northwind-session · KV</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">image</dt>
+              <dd class="plate__val plate__val--signal">latest</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">owner</dt>
+              <dd class="plate__val">collaborator</dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__key">account</dt>
+              <dd class="plate__val">theirs, not ours</dd>
+            </div>
+          </dl>
+          <p class="plate__foot">
+            Every resource is named from the slug, so a retry finds what the last
+            attempt made instead of building a second of everything.
+          </p>
+        </aside>
+      </section>
+
+      <section id="stack" data-symbol="project-stack" class="band">
+        <header class="section-head" data-index="01">
+          <p class="eyebrow">What a project is given</p>
+          <h2 class="section-head__title">Four pieces, provisioned in one order</h2>
+          <p class="section-head__blurb">
+            Bindings have to exist before a worker can name them, so they are created
+            first and in this order. Each step is idempotent and keyed on the slug.
+          </p>
+        </header>
+        <ol data-list="symbol:items" class="spec-grid">
+          <template data-item="">
+            <li class="spec">
+              <figure
+                data-img="item.image"
+                data-img-alt="item.image_alt"
+                data-img-empty="spec__figure--empty"
+                class="spec__figure spec__figure--empty"
+              ></figure>
+              <p class="spec__meta">
+                <span>Step <span data-text="item.index">01</span></span>
+                <span data-text="item.status" class="spec__status">Created first</span>
+              </p>
+              <h3 data-text="item.title" class="spec__title">A database</h3>
+              <p data-text="item.blurb" class="spec__blurb">
+                A D1 database named from the slug.
+              </p>
+              <p data-text="item.note" class="spec__price">binding: DB</p>
+            </li>
+          </template>
+          <li class="spec">
+            <figure
+              data-img="item.image"
+              data-img-alt="item.image_alt"
+              data-img-empty="spec__figure--empty"
+              class="spec__figure spec__figure--empty"
+            ></figure>
+            <p class="spec__meta">
+              <span>Step <span data-text="item.index">01</span></span>
+              <span data-text="item.status" class="spec__status">Created first</span>
+            </p>
+            <h3 data-text="item.title" class="spec__title">A database</h3>
+            <p data-text="item.blurb" class="spec__blurb">
+              A D1 database named from the slug, carrying the schema migrations that
+              shipped inside the same image as the code.
+            </p>
+            <p data-text="item.note" class="spec__price">binding: DB</p>
+          </li>
+          <li class="spec">
+            <figure
+              data-img="item.image"
+              data-img-alt="item.image_alt"
+              data-img-empty="spec__figure--empty"
+              class="spec__figure spec__figure--empty"
+            ></figure>
+            <p class="spec__meta">
+              <span>Step <span data-text="item.index">02</span></span>
+              <span data-text="item.status" class="spec__status">Kept on delete</span>
+            </p>
+            <h3 data-text="item.title" class="spec__title">A bucket</h3>
+            <p data-text="item.blurb" class="spec__blurb">
+              R2 storage for whatever the project holds. Deleting a project leaves it
+              standing — it is not ours to destroy.
+            </p>
+            <p data-text="item.note" class="spec__price">binding: MEDIA</p>
+          </li>
+          <li class="spec">
+            <figure
+              data-img="item.image"
+              data-img-alt="item.image_alt"
+              data-img-empty="spec__figure--empty"
+              class="spec__figure spec__figure--empty"
+            ></figure>
+            <p class="spec__meta">
+              <span>Step <span data-text="item.index">03</span></span>
+              <span data-text="item.status" class="spec__status">Per project</span>
+            </p>
+            <h3 data-text="item.title" class="spec__title">A namespace</h3>
+            <p data-text="item.blurb" class="spec__blurb">
+              KV for sessions, with a signing secret generated per project — so one
+              project's sessions are worthless in another.
+            </p>
+            <p data-text="item.note" class="spec__price">binding: KV</p>
+          </li>
+          <li class="spec">
+            <figure
+              data-img="item.image"
+              data-img-alt="item.image_alt"
+              data-img-empty="spec__figure--empty"
+              class="spec__figure spec__figure--empty"
+            ></figure>
+            <p class="spec__meta">
+              <span>Step <span data-text="item.index">04</span></span>
+              <span data-text="item.status" class="spec__status">Plain worker</span>
+            </p>
+            <h3 data-text="item.title" class="spec__title">A worker</h3>
+            <p data-text="item.blurb" class="spec__blurb">
+              One ordinary Worker, not a dispatch namespace. It runs on the plan a
+              collaborator already has, with no add-on to buy.
+            </p>
+            <p data-text="item.note" class="spec__price">answers on workers.dev</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="how" data-symbol="how-it-works" class="band">
+        <header class="section-head" data-index="02">
+          <p class="eyebrow">How a project is made</p>
+          <h2 class="section-head__title">Their account, their keys, their bill</h2>
+          <p class="section-head__blurb">
+            Nothing in a project's provisioning touches a credential of ours. That is
+            the property the whole arrangement is built to keep.
+          </p>
+        </header>
+        <ol data-list="symbol:items" class="steps">
+          <template data-item="">
+            <li class="step">
+              <h3 data-text="item.title" class="step__title">Connect Cloudflare</h3>
+              <p data-text="item.body" class="step__body">
+                A separate consent from the one that points a domain.
+              </p>
+            </li>
+          </template>
+          <li class="step">
+            <h3 data-text="item.title" class="step__title">Connect Cloudflare</h3>
+            <p data-text="item.body" class="step__body">
+              A second connection, not a wider one. Pointing a domain needs DNS; creating
+              infrastructure needs workers, D1, R2 and KV — so it is asked for separately,
+              and only when this is switched on.
+            </p>
+          </li>
+          <li class="step">
+            <h3 data-text="item.title" class="step__title">Name the project</h3>
+            <p data-text="item.body" class="step__body">
+              The slug is the safety-critical field: every resource is named by deriving
+              it, and teardown deletes only by derived name. That is what keeps
+              provisioning away from anything else on the account.
+            </p>
+          </li>
+          <li class="step">
+            <h3 data-text="item.title" class="step__title">Fetch the image</h3>
+            <p data-text="item.body" class="step__body">
+              The build comes from a public release that needs no credential to read, and
+              is unmetered. So a project costs nothing to create, however many there are.
+            </p>
+          </li>
+          <li class="step">
+            <h3 data-text="item.title" class="step__title">Stay current</h3>
+            <p data-text="item.body" class="step__body">
+              A project records which build it is running. When a newer one is published,
+              the project takes it — the collaborator is not asked to deploy anything.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="access" class="band">
+        <header class="section-head" data-index="03">
+          <p class="eyebrow">Who can do what</p>
+          <h2 class="section-head__title">Two roles, and only one of them opens the door</h2>
+          <p class="section-head__blurb">
+            A collaborator builds. A root admin decides who gets to. Nobody arrives by
+            signing up — there is no public registration path into a control plane.
+          </p>
+        </header>
+        <div class="roles">
+          <article class="role">
+            <p class="role__key">rootAdmin</p>
+            <h3 class="role__title">Root admin</h3>
+            <p class="role__body">
+              The account this node was handed to. Holds everything, including who else
+              gets in — and cannot be locked out, because the grant is implicit rather
+              than a row somebody could edit away.
+            </p>
+            <ul class="role__list">
+              <li>Invite a collaborator</li>
+              <li>Assign and revoke roles</li>
+              <li>See every project</li>
+              <li>Switch features on</li>
+            </ul>
+          </article>
+          <article class="role">
+            <p class="role__key">collaborator</p>
+            <h3 class="role__title">Collaborator</h3>
+            <p class="role__body">
+              Creates and runs their own projects, and sees nothing of anybody else's.
+              The narrowing resolves against whoever is asking, so one role serves every
+              collaborator without being written once per person.
+            </p>
+            <ul class="role__list">
+              <li>Create their own projects</li>
+              <li>See their own projects</li>
+              <li>Destroy their own projects</li>
+              <li data-no="">Read another's projects</li>
+              <li data-no="">Invite anyone</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="questions" data-symbol="questions" class="band">
+        <header class="section-head" data-index="04">
+          <h2 class="section-head__title">Questions</h2>
+        </header>
+        <div data-list="symbol:items" class="faq">
+          <template data-item="">
+            <details>
+              <summary data-text="item.title">Who pays for a project?</summary>
+              <p data-text="item.body">The collaborator whose account it was built on.</p>
+            </details>
+          </template>
+          <details>
+            <summary data-text="item.title">Who pays for a project?</summary>
+            <p data-text="item.body">
+              The collaborator whose account it was built on. A project is a plain Worker
+              with a D1 database, a bucket and a namespace, which is free at small scale
+              and billed to them at any other.
+            </p>
+          </details>
+          <details>
+            <summary data-text="item.title">Can I sign up without an invitation?</summary>
+            <p data-text="item.body">
+              No. Sign-up is disabled rather than hidden — the endpoint does not exist. A
+              root admin creates the invitation, and accepting it is what makes the
+              account.
+            </p>
+          </details>
+          <details>
+            <summary data-text="item.title">What does "always the latest image" actually mean?</summary>
+            <p data-text="item.body">
+              Every project records the build it is running, and the build itself is
+              fetched from a public release that always resolves to the newest one. A
+              project that is behind is a project waiting to be rolled forward, not one
+              pinned to an old version.
+            </p>
+          </details>
+          <details>
+            <summary data-text="item.title">Can a project create projects of its own?</summary>
+            <p data-text="item.body">
+              Yes — a project runs the same image, so it can switch this on and become a
+              control plane itself. That falls out of the arrangement rather than being
+              designed into it.
+            </p>
+          </details>
+          <details>
+            <summary data-text="item.title">What happens when a connection expires?</summary>
+            <p data-text="item.body">
+              Cloudflare grants no refresh token, so a connection stops working on a date
+              and is reconnected in a browser. Provisioning fails saying so rather than
+              half-creating a project.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closer">
+        <h2 class="closer__title">Projects are given, not signed up for.</h2>
+        <form
+          data-symbol="request-access-form"
+          novalidate=""
+          class="notify"
+          data-form="request-access"
+          data-success="Noted. A root admin will be in touch with an invitation."
+          method="post"
+          action="https://admincms-dispatcher.the-montiapple.workers.dev/n/admincms/api/f/request-access"
+        >
+          <p class="notify__label">Ask for an invitation</p>
+          <div class="notify__row">
+            <input
+              type="email"
+              name="email"
+              required=""
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-label="Email address"
+              class="notify__input"
+            />
+            <button type="submit" class="btn btn--solid">Request access</button>
+          </div>
+          <p class="notify__note">
+            Only a root admin can let someone in. One reply, either way.
+          </p>
+          <p role="status" aria-live="polite" class="notify__status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer data-symbol="site-footer" class="colophon">
+      <p class="colophon__mark">admincms</p>
+      <p class="colophon__note">
+        A control plane that ships itself. Projects run on their owner's account, from a
+        build nobody has to remember to deploy.
+      </p>
+      <ul data-list="site.contact.links" class="colophon__links">
+        <li><a href="/admin">The panel</a></li>
+        <li>
+          <a href="https://github.com/MahmoodKhalil57/admincms" rel="noopener" target="_blank">Source</a>
+        </li>
+      </ul>
+    </footer>
+
+    <script src="assets/js/render.js?v=17"></script>
+    <script src="assets/js/main.js?v=17"></script>
+  </body>
+</html>

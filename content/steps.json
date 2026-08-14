@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "Connect Cloudflare",
+      "body": "A second connection, not a wider one. Pointing a domain needs DNS; creating infrastructure needs workers, D1, R2 and KV — so it is asked for separately, and only when this is switched on."
+    },
+    {
+      "title": "Name the project",
+      "body": "The slug is the safety-critical field: every resource is named by deriving it, and teardown deletes only by derived name. That is what keeps provisioning away from anything else on the account."
+    },
+    {
+      "title": "Fetch the image",
+      "body": "The build comes from a public release that needs no credential to read, and is unmetered. So a project costs nothing to create, however many there are."
+    },
+    {
+      "title": "Stay current",
+      "body": "A project records which build it is running. When a newer one is published, the project takes it — the collaborator is not asked to deploy anything."
+    }
+  ]
+}

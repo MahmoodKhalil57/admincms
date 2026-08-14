@@ -1,7 +1,7 @@
 {
   "slug": "signup",
-  "title": "Create an account — Qalam & Ahar",
-  "description": "Create an account with the workshop.",
+  "title": "Request access — admincms",
+  "description": "Accounts on admincms are created by invitation. Ask a root admin for one.",
   "access": "signed-out",
   "redirect_to": "account",
   "nav_label": "",

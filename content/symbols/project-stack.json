@@ -1,0 +1,8 @@
+{
+  "id": "project-stack",
+  "name": "What a project is given",
+  "binding": {
+    "type": "none"
+  },
+  "source": "stack.items"
+}

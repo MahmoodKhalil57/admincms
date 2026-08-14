@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Qalam & Ahar — shared content renderers
+   admincms — shared content renderers
    One copy of the JSON -> HTML logic, used from two places:
      - assets/js/main.js   re-renders live in the visitor's browser
      - static-admin/builder.js    bakes the same markup into index.html at save time,

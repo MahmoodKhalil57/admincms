@@ -1,39 +1,6 @@
 {
   "symbols": [
     {
-      "id": "how-its-made",
-      "name": "How it is made",
-      "binding": {
-        "type": "none"
-      },
-      "source": "craft.steps"
-    },
-    {
-      "id": "lot-one",
-      "name": "Lot One grid",
-      "binding": {
-        "type": "none"
-      },
-      "source": "catalog.items"
-    },
-    {
-      "id": "opening-notice-form",
-      "name": "Opening notice form",
-      "binding": {
-        "type": "form",
-        "form": "opening-notice",
-        "success_note": "You are on the list. Watch your inbox."
-      }
-    },
-    {
-      "id": "questions",
-      "name": "Questions",
-      "binding": {
-        "type": "none"
-      },
-      "source": "questions.items"
-    },
-    {
       "id": "site-header",
       "name": "Site header",
       "binding": {
@@ -48,10 +15,45 @@
       }
     },
     {
-      "id": "account-panel",
-      "name": "Account panel",
+      "id": "project-stack",
+      "name": "What a project is given",
       "binding": {
-        "type": "account"
+        "type": "none"
+      },
+      "source": "stack.items"
+    },
+    {
+      "id": "how-it-works",
+      "name": "How a project is made",
+      "binding": {
+        "type": "none"
+      },
+      "source": "steps.items"
+    },
+    {
+      "id": "questions",
+      "name": "Questions",
+      "binding": {
+        "type": "none"
+      },
+      "source": "questions.items"
+    },
+    {
+      "id": "request-access-form",
+      "name": "Request access form",
+      "binding": {
+        "type": "form",
+        "form": "request-access",
+        "success_note": "Noted. A root admin will be in touch with an invitation."
+      }
+    },
+    {
+      "id": "contact-form",
+      "name": "Contact form",
+      "binding": {
+        "type": "form",
+        "form": "contact",
+        "success_note": "Thank you — it is with us."
       }
     },
     {
@@ -62,8 +64,8 @@
       }
     },
     {
-      "id": "signup-form",
-      "name": "Sign-up form",
+      "id": "account-panel",
+      "name": "Account panel",
       "binding": {
         "type": "account"
       }

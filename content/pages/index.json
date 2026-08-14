@@ -1,7 +1,7 @@
 {
   "slug": "index",
-  "title": "Qalam & Ahar — a calligraphy supply workshop",
-  "description": "Reed pens cut to order, soot ink, and burnished ahar paper. The shop opens with Lot One.",
+  "title": "admincms — a project that keeps its own build current",
+  "description": "Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it.",
   "access": "public",
   "redirect_to": "",
   "nav_label": "",

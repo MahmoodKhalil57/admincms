@@ -10,13 +10,13 @@
     <title>admincms — a project that keeps its own build current</title>
     <meta
       name="description"
-      content="Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it."
+      content="A collaborator creates a project; it is provisioned on the root admin's Cloudflare account and always runs the latest image."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="admincms — a project that keeps its own build current" />
     <meta
       property="og:description"
-      content="Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it."
+      content="A collaborator creates a project; it is provisioned on the root admin's Cloudflare account and always runs the latest image."
     />
     <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)" />
@@ -123,7 +123,7 @@
           </h1>
           <p class="hero__sub">
             A project is a whole control panel — worker, database, storage, sessions —
-            provisioned on the collaborator's own Cloudflare account in about a minute.
+            provisioned on the root admin's Cloudflare account in about a minute.
             Nobody deploys it afterwards. When a new image is published, every project
             takes it.
           </p>
@@ -199,7 +199,7 @@
             </div>
             <div class="plate__row">
               <dt class="plate__key">account</dt>
-              <dd class="plate__val">theirs, not ours</dd>
+              <dd class="plate__val">the root admin's</dd>
             </div>
           </dl>
           <p class="plate__foot">
@@ -316,31 +316,32 @@
       <section id="how" data-symbol="how-it-works" class="band">
         <header class="section-head" data-index="02">
           <p class="eyebrow">How a project is made</p>
-          <h2 class="section-head__title">Their account, their keys, their bill</h2>
+          <h2 class="section-head__title">One account, connected once</h2>
           <p class="section-head__blurb">
-            Nothing in a project's provisioning touches a credential of ours. That is
-            the property the whole arrangement is built to keep.
+            The root admin connects Cloudflare once, and every project a collaborator
+            creates is built there. Collaborators connect nothing and hold no keys — the
+            account, and the bill, stay in one place.
           </p>
         </header>
         <ol data-list="symbol:items" class="steps">
           <template data-item="">
             <li class="step">
-              <h3 data-text="item.title" class="step__title">Connect Cloudflare</h3>
+              <h3 data-text="item.title" class="step__title">The root admin connects Cloudflare</h3>
               <p data-text="item.body" class="step__body">
-                A separate consent from the one that points a domain.
+                Once, for everybody. A separate consent from the one that points a domain.
               </p>
             </li>
           </template>
           <li class="step">
-            <h3 data-text="item.title" class="step__title">Connect Cloudflare</h3>
+            <h3 data-text="item.title" class="step__title">The root admin connects Cloudflare</h3>
             <p data-text="item.body" class="step__body">
-              A second connection, not a wider one. Pointing a domain needs DNS; creating
-              infrastructure needs workers, D1, R2 and KV — so it is asked for separately,
-              and only when this is switched on.
+              Once, for everybody, and it is a second connection rather than a wider one.
+              Pointing a domain needs DNS; creating infrastructure needs workers, D1, R2
+              and KV — so it is asked for separately, and only when this is switched on.
             </p>
           </li>
           <li class="step">
-            <h3 data-text="item.title" class="step__title">Name the project</h3>
+            <h3 data-text="item.title" class="step__title">A collaborator names a project</h3>
             <p data-text="item.body" class="step__body">
               The slug is the safety-critical field: every resource is named by deriving
               it, and teardown deletes only by derived name. That is what keeps
@@ -351,7 +352,8 @@
             <h3 data-text="item.title" class="step__title">Fetch the image</h3>
             <p data-text="item.body" class="step__body">
               The build comes from a public release that needs no credential to read, and
-              is unmetered. So a project costs nothing to create, however many there are.
+              is unmetered — so creating a project costs nothing beyond the Cloudflare
+              resources themselves.
             </p>
           </li>
           <li class="step">
@@ -383,10 +385,10 @@
               than a row somebody could edit away.
             </p>
             <ul class="role__list">
+              <li>Connect the Cloudflare account</li>
               <li>Invite a collaborator</li>
               <li>Assign and revoke roles</li>
               <li>See every project</li>
-              <li>Switch features on</li>
             </ul>
           </article>
           <article class="role">
@@ -394,13 +396,14 @@
             <h3 class="role__title">Collaborator</h3>
             <p class="role__body">
               Creates and runs their own projects, and sees nothing of anybody else's.
-              The narrowing resolves against whoever is asking, so one role serves every
-              collaborator without being written once per person.
+              They connect no account and hold no keys — a project is built on the one
+              connection the root admin made, and billed there.
             </p>
             <ul class="role__list">
               <li>Create their own projects</li>
               <li>See their own projects</li>
               <li>Destroy their own projects</li>
+              <li data-no="">Connect an account</li>
               <li data-no="">Read another's projects</li>
               <li data-no="">Invite anyone</li>
             </ul>
@@ -416,15 +419,15 @@
           <template data-item="">
             <details>
               <summary data-text="item.title">Who pays for a project?</summary>
-              <p data-text="item.body">The collaborator whose account it was built on.</p>
+              <p data-text="item.body">The root admin of this control plane.</p>
             </details>
           </template>
           <details>
             <summary data-text="item.title">Who pays for a project?</summary>
             <p data-text="item.body">
-              The collaborator whose account it was built on. A project is a plain Worker
-              with a D1 database, a bucket and a namespace, which is free at small scale
-              and billed to them at any other.
+              The root admin of this control plane. Every project is built on the one
+              Cloudflare account they connected, so a collaborator never enters payment
+              details and never has an account of their own to manage.
             </p>
           </details>
           <details>
@@ -455,9 +458,10 @@
           <details>
             <summary data-text="item.title">What happens when a connection expires?</summary>
             <p data-text="item.body">
-              Cloudflare grants no refresh token, so a connection stops working on a date
-              and is reconnected in a browser. Provisioning fails saying so rather than
-              half-creating a project.
+              Cloudflare grants no refresh token, so the connection stops working on a
+              date and the root admin reconnects it. Until they do, provisioning fails
+              saying so rather than half-creating a project — and no collaborator can fix
+              it, because it was never their connection.
             </p>
           </details>
         </div>

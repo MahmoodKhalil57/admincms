@@ -25,7 +25,7 @@
       "index": "04",
       "status": "Plain worker",
       "title": "A worker",
-      "blurb": "One ordinary Worker, not a dispatch namespace. It runs on the plan a collaborator already has, with no add-on to buy.",
+      "blurb": "One ordinary Worker, not a dispatch namespace. It runs on the root admin's existing Cloudflare plan, with no add-on to buy.",
       "note": "answers on workers.dev"
     }
   ]

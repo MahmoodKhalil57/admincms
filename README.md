@@ -10,9 +10,23 @@
 >   on the same hostname.
 
 The public face of **admincms**, a control plane where a *collaborator* creates
-projects that run on their own Cloudflare account — and every project runs the
-latest published image without anybody deploying it. Only a **rootAdmin** can
-invite a collaborator or assign the role; there is no public registration path.
+projects — and every project runs the latest published image without anybody
+deploying it. Only a **rootAdmin** can invite a collaborator or assign the role;
+there is no public registration path.
+
+**Whose infrastructure a project lands on** is the decision worth stating up
+front, because all three plausible answers are wrong except one:
+
+| | |
+|---|---|
+| ~~masterAdmin's account~~ | `admincms-master` — never. No key of master's is involved in a project. |
+| ~~the collaborator's own account~~ | They connect nothing and hold no keys. |
+| ~~the created project's own rootAdmin~~ | That account is seeded *inside* layer 3; it owns nothing at layer 2. |
+| **this node's rootAdmin** | ✅ The rootAdmin of admin.saastemly.com connects Cloudflare once, and every collaborator's project is built there, on that bill. |
+
+That is why `infra_connections` is `uniqueIndex` on `provider` alone — there is
+exactly **one** connection per node, and it is the root admin's. A collaborator
+never receives `infra:connect`.
 
 Pure HTML and CSS — no build step, no dependencies to install, and the page
 reads complete with JavaScript turned off. JS only adds motion and live

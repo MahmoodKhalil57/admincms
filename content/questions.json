@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Who pays for a project?",
-      "body": "The collaborator whose account it was built on. A project is a plain Worker with a D1 database, a bucket and a namespace, which is free at small scale and billed to them at any other."
+      "body": "The root admin of this control plane. Every project is built on the one Cloudflare account they connected, so a collaborator never enters payment details and never has an account of their own to manage."
     },
     {
       "title": "Can I sign up without an invitation?",
@@ -18,7 +18,7 @@
     },
     {
       "title": "What happens when a connection expires?",
-      "body": "Cloudflare grants no refresh token, so a connection stops working on a date and is reconnected in a browser. Provisioning fails saying so rather than half-creating a project."
+      "body": "Cloudflare grants no refresh token, so the connection stops working on a date and the root admin reconnects it. Until they do, provisioning fails saying so rather than half-creating a project — and no collaborator can fix it, because it was never their connection."
     }
   ]
 }

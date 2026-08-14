@@ -1,7 +1,7 @@
 {
   "slug": "index",
   "title": "admincms — a project that keeps its own build current",
-  "description": "Collaborators create projects on their own Cloudflare account. Every project runs the latest image, without anybody deploying it.",
+  "description": "A collaborator creates a project; it is provisioned on the root admin's Cloudflare account and always runs the latest image.",
   "access": "public",
   "redirect_to": "",
   "nav_label": "",

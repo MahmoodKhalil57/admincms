@@ -1,7 +1,7 @@
 {
   "announcement": "Projects are invitation-only while the fleet is small.",
   "backend": {
-    "url": "https://admincms-dispatcher.the-montiapple.workers.dev/n/admincms",
+    "url": "https://admin.saastemly.com",
     "form": "request-access"
   },
   "contact": {
